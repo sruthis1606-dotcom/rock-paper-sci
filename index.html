@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>⚡ RPS ELITE ⚡ | Rock • Paper • Scissors</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', 'Inter', 'Roboto', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #0a0f1e, #03060c);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.8rem;
+            position: relative;
+        }
+
+        /* Blue/black/white core theme with glassmorphism */
+        .game-arena {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(10, 20, 35, 0.65);
+            backdrop-filter: blur(16px);
+            border-radius: 80px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 3px rgba(30, 144, 255, 0.5), 0 0 0 8px rgba(0,0,0,0.2);
+            padding: 2rem 2rem 2.5rem;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(70, 130, 200, 0.6);
+        }
+
+        /* header area with symbols */
+        .header-bling {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .title-icon {
+            font-size: 3rem;
+            filter: drop-shadow(0 8px 12px black);
+            letter-spacing: 12px;
+            background: linear-gradient(135deg, #ffffff, #88bbff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            background: linear-gradient(125deg, #fff, #4da8ff, #b0e0ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            margin: 0.5rem 0;
+        }
+
+        .sub {
+            font-size: 1.2rem;
+            color: #c6e9ff;
+            background: #0a142acc;
+            display: inline-block;
+            padding: 0.3rem 1.8rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            font-weight: 500;
+        }
+
+        /* SCOREBOARD — big, bold, interactive */
+        .score-panel {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            background: #030b14b3;
+            border-radius: 90px;
+            padding: 1rem 2rem;
+            border: 1px solid #2c6e9e;
+        }
+
+        .score-card {
+            flex: 1;
+            text-align: center;
+            background: #0a1428;
+            border-radius: 70px;
+            padding: 1rem 0.5rem;
+            box-shadow: 0 10px 0 #001122;
+            transition: 0.1s linear;
+        }
+
+        .score-label {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #8db6e0;
+        }
+
+        .score-value {
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 0 8px #2f8eff;
+            line-height: 1;
+        }
+
+        /* VERSUS visual (big symbols) */
+        .versus-area {
+            background: #071727cc;
+            border-radius: 70px;
+            padding: 1.6rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border: 1px solid #2a6f9c;
+        }
+
+        .choice-card {
+            flex: 1;
+            text-align: center;
+            background: #010f1c;
+            border-radius: 60px;
+            padding: 1.5rem 0.5rem;
+            transition: all 0.2s;
+            box-shadow: 0 5px 0 #003f66;
+        }
+
+        .choice-label {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #7aaee0;
+            letter-spacing: 2px;
+        }
+
+        .choice-symbol {
+            font-size: 6rem;
+            margin: 0.5rem 0;
+            filter: drop-shadow(0 8px 12px black);
+            transition: transform 0.2s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+
+        .choice-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #eef5ff;
+        }
+
+        .vs-divider {
+            font-size: 3rem;
+            font-weight: 900;
+            background: #0a2540;
+            padding: 1rem 1rem;
+            border-radius: 100px;
+            color: #ffd966;
+            text-shadow: 0 0 6px blue;
+        }
+
+        /* BUTTONS big interactive */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .rps-btn {
+            background: linear-gradient(145deg, #132c42, #051c2c);
+            border: none;
+            width: 140px;
+            padding: 1.2rem 0;
+            font-size: 2rem;
+            font-weight: bold;
+            border-radius: 100px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.12s linear;
+            box-shadow: 0 12px 0 #001c2c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rps-btn span:first-child {
+            font-size: 2.5rem;
+        }
+
+        .rps-btn span:last-child {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .rps-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #001c2c;
+        }
+
+        .quit-btn {
+            background: linear-gradient(145deg, #2a3e55, #0f1e2c);
+            box-shadow: 0 10px 0 #07121c;
+            width: auto;
+            padding: 1rem 2rem;
+            font-size: 1.3rem;
+            gap: 10px;
+        }
+
+        /* feedback & result area BIG */
+        .result-area {
+            background: #030e1ae0;
+            border-radius: 70px;
+            padding: 1.2rem;
+            margin: 1.8rem 0;
+            text-align: center;
+            border-left: 8px solid #3d8cff;
+        }
+
+        .result-message {
+            font-size: 2rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: #f0fcff;
+        }
+
+        .winner-effect {
+            text-shadow: 0 0 12px cyan;
+        }
+
+        .history-log {
+            background: #021020b3;
+            border-radius: 50px;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .history-title {
+            display: flex;
+            justify-content: space-between;
+            color: #80b4ff;
+            font-weight: bold;
+            padding: 0 1rem 0.5rem;
+            border-bottom: 1px solid #1f6390;
+        }
+
+        .history-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px 6px;
+        }
+
+        .history-chip {
+            background: #0a2942;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #cce7ff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid #3c9eff;
+        }
+
+        .history-chip.win {
+            border-left-color: #ffd966;
+            background: #1e3f55;
+            color: #fff3cf;
+        }
+
+        .history-chip.loss {
+            border-left-color: #ff7070;
+        }
+
+        .history-chip.tie {
+            border-left-color: #b0b0ff;
+        }
+
+        @media (max-width: 700px) {
+            .game-arena {
+                padding: 1.3rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .choice-symbol {
+                font-size: 3rem;
+            }
+            .vs-divider {
+                font-size: 1.8rem;
+            }
+            .rps-btn {
+                width: 100px;
+                font-size: 1.2rem;
+            }
+            .result-message {
+                font-size: 1.3rem;
+            }
+            .score-value {
+                font-size: 2.8rem;
+            }
+        }
+
+        /* blink animation for winner */
+        @keyframes pulseWin {
+            0% { transform: scale(1); text-shadow: 0 0 0px gold;}
+            100% { transform: scale(1.05); text-shadow: 0 0 20px cyan;}
+        }
+        .winner-glow {
+            animation: pulseWin 0.4s ease-in-out 2 alternate;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-arena" id="rpsGame">
+    <div class="header-bling">
+        <div class="title-icon">✧ ✦ ✧  ✨  ✧ ✦ ✧</div>
+        <h1>⚡ ROCK • PAPER • SCISSORS ⚡</h1>
+        <div class="sub">◈  BRAWL WITH STYLE  ◈</div>
+    </div>
+
+    <!-- scoreboard big & fancy -->
+    <div class="score-panel">
+        <div class="score-card">
+            <div class="score-label">👤 YOU</div>
+            <div class="score-value" id="userScoreDisplay">0</div>
+        </div>
+        <div class="score-card">
+            <div class="score-label">🤖 COMPUTER</div>
+            <div class="score-value" id="computerScoreDisplay">0</div>
+        </div>
+    </div>
+
+    <!-- dynamic vs area with symbols -->
+    <div class="versus-area">
+        <div class="choice-card">
+            <div class="choice-label">YOUR MOVE</div>
+            <div class="choice-symbol" id="userSymbol">❓</div>
+            <div class="choice-name" id="userChoiceName">—</div>
+        </div>
+        <div class="vs-divider">⚔️ VS ⚔️</div>
+        <div class="choice-card">
+            <div class="choice-label">AI'S MOVE</div>
+            <div class="choice-symbol" id="computerSymbol">💻</div>
+            <div class="choice-name" id="computerChoiceName">—</div>
+        </div>
+    </div>
+
+    <!-- big interactive action buttons -->
+    <div class="action-buttons">
+        <button class="rps-btn" data-move="rock">
+            <span>🪨</span>
+            <span>ROCK</span>
+        </button>
+        <button class="rps-btn" data-move="paper">
+            <span>📄</span>
+            <span>PAPER</span>
+        </button>
+        <button class="rps-btn" data-move="scissors">
+            <span>✂️</span>
+            <span>SCISSORS</span>
+        </button>
+        <button class="rps-btn quit-btn" id="quitGameBtn">
+            <span>🚪</span>
+            <span>QUIT</span>
+        </button>
+    </div>
+
+    <!-- result display big & fancy -->
+    <div class="result-area" id="resultArea">
+        <div class="result-message" id="resultMessage">
+            🎲  PICK YOUR WEAPON  🎲
+        </div>
+        <div style="font-size: 1rem; margin-top: 8px; color:#8bb3e0;" id="subMessage">
+            click rock, paper or scissors to start the duel
+        </div>
+    </div>
+
+    <!-- history log (rounds) -->
+    <div class="history-log">
+        <div class="history-title">
+            <span>📜 BATTLE LOG</span>
+            <span id="roundCounter">rounds: 0</span>
+        </div>
+        <div class="history-list" id="historyList">
+            <div style="opacity:0.7; padding: 6px;">✨ No clashes yet. Make your move! ✨</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ----- Game state -----
+    let userWins = 0;
+    let computerWins = 0;
+    let totalRounds = 0;
+    let historyEntries = []; // array of {text, type: 'win','loss','tie'}
+
+    // DOM elements
+    const userScoreSpan = document.getElementById('userScoreDisplay');
+    const computerScoreSpan = document.getElementById('computerScoreDisplay');
+    const userSymbolDiv = document.getElementById('userSymbol');
+    const userChoiceNameSpan = document.getElementById('userChoiceName');
+    const computerSymbolDiv = document.getElementById('computerSymbol');
+    const computerChoiceNameSpan = document.getElementById('computerChoiceName');
+    const resultMessageDiv = document.getElementById('resultMessage');
+    const subMessageSpan = document.getElementById('subMessage');
+    const historyListDiv = document.getElementById('historyList');
+    const roundCounterSpan = document.getElementById('roundCounter');
+
+    // Helper: mapping moves to symbols and display names
+    function getMoveDetails(move) {
+        if (move === 'rock') return { symbol: '🪨', name: 'ROCK' };
+        if (move === 'paper') return { symbol: '📄', name: 'PAPER' };
+        if (move === 'scissors') return { symbol: '✂️', name: 'SCISSORS' };
+        return { symbol: '❓', name: '?' };
+    }
+
+    // computer random selection (with fancy symbols)
+    function getComputerMove() {
+        const randomNum = Math.floor(Math.random() * 3);
+        if (randomNum === 0) return 'rock';
+        if (randomNum === 1) return 'paper';
+        return 'scissors';
+    }
+
+    // determine winner: returns 'user', 'computer', 'tie'
+    function getWinner(userMove, computerMove) {
+        if (userMove === computerMove) return 'tie';
+        if (
+            (userMove === 'rock' && computerMove === 'scissors') ||
+            (userMove === 'paper' && computerMove === 'rock') ||
+            (userMove === 'scissors' && computerMove === 'paper')
+        ) {
+            return 'user';
+        }
+        return 'computer';
+    }
+
+    // update UI with symbols and winner effect BIG + animations
+    function updateBattleUI(userMove, computerMove, winner) {
+        const userDetails = getMoveDetails(userMove);
+        const compDetails = getMoveDetails(computerMove);
+
+        userSymbolDiv.innerHTML = userDetails.symbol;
+        userChoiceNameSpan.innerHTML = userDetails.name;
+        computerSymbolDiv.innerHTML = compDetails.symbol;
+        computerChoiceNameSpan.innerHTML = compDetails.name;
+
+        // animate choices with a tiny scaling effect
+        userSymbolDiv.style.transform = 'scale(1.2)';
+        computerSymbolDiv.style.transform = 'scale(1.2)';
+        setTimeout(() => {
+            userSymbolDiv.style.transform = '';
+            computerSymbolDiv.style.transform = '';
+        }, 180);
+    }
+
+    // update scoreboard and local counters
+    function updateScores(winner) {
+        if (winner === 'user') {
+            userWins++;
+        } else if (winner === 'computer') {
+            computerWins++;
+        }
+        userScoreSpan.innerText = userWins;
+        computerScoreSpan.innerText = computerWins;
+    }
+
+    // generate dynamic result message with symbols & big impact
+    function setResultMessage(winner, userMove, computerMove) {
+        const userSym = getMoveDetails(userMove).symbol;
+        const compSym = getMoveDetails(computerMove).symbol;
+        let mainMsg = '';
+        let subMsg = '';
+        let effectClass = '';
+
+        if (winner === 'tie') {
+            mainMsg = `🔄 TIE! ${userSym} vs ${compSym} 🔄`;
+            subMsg = 'Both chose the same — no points awarded.';
+            effectClass = '';
+        } else if (winner === 'user') {
+            mainMsg = `🏆 YOU WIN! ${userSym} crushes ${compSym} 🏆`;
+            subMsg = `+1 point for you! keep dominating.`;
+            effectClass = 'winner-glow';
+        } else {
+            mainMsg = `💀 COMPUTER WINS! ${compSym} beats ${userSym} 💀`;
+            subMsg = `AI strikes back! Try again.`;
+            effectClass = 'winner-glow';
+        }
+
+        resultMessageDiv.innerHTML = mainMsg;
+        subMessageSpan.innerHTML = subMsg;
+        // add shiny effect to result area
+        const resultArea = document.getElementById('resultArea');
+        resultArea.style.transform = 'scale(1.02)';
+        setTimeout(() => { if(resultArea) resultArea.style.transform = ''; }, 200);
+        if (effectClass) {
+            resultMessageDiv.classList.add(effectClass);
+            setTimeout(() => resultMessageDiv.classList.remove(effectClass), 500);
+        }
+    }
+
+    // add round to history with cool symbols
+    function addHistoryEntry(winner, userMove, computerMove) {
+        const userSym = getMoveDetails(userMove).symbol;
+        const compSym = getMoveDetails(computerMove).symbol;
+        let historyText = '';
+        let historyType = 'tie';
+        if (winner === 'user') {
+            historyText = `🎉 WIN  ${userSym} > ${compSym}`;
+            historyType = 'win';
+        } else if (winner === 'computer') {
+            historyText = `💔 LOSS ${compSym} > ${userSym}`;
+            historyType = 'loss';
+        } else {
+            historyText = `⚖️ TIE  ${userSym} = ${compSym}`;
+            historyType = 'tie';
+        }
+        historyEntries.unshift({ text: historyText, type: historyType });
+        // keep last 12 entries only for clean UI
+        if (historyEntries.length > 15) historyEntries.pop();
+        renderHistory();
+    }
+
+    function renderHistory() {
+        historyListDiv.innerHTML = '';
+        if (historyEntries.length === 0) {
+            historyListDiv.innerHTML = '<div style="opacity:0.7; padding: 6px;">✨ No clashes yet. Make your move! ✨</div>';
+            roundCounterSpan.innerText = `rounds: 0`;
+            return;
+        }
+        roundCounterSpan.innerText = `rounds: ${totalRounds}`;
+        for (let entry of historyEntries) {
+            const chip = document.createElement('div');
+            chip.classList.add('history-chip');
+            if (entry.type === 'win') chip.classList.add('win');
+            else if (entry.type === 'loss') chip.classList.add('loss');
+            else if (entry.type === 'tie') chip.classList.add('tie');
+            chip.innerText = entry.text;
+            historyListDiv.appendChild(chip);
+        }
+        // auto-scroll to latest (first item)
+        if(historyListDiv.firstChild) historyListDiv.firstChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // main game logic for each round
+    function playRound(userMove) {
+        // 1. get computer move
+        const computerMove = getComputerMove();
+        // 2. determine winner
+        const winner = getWinner(userMove, computerMove);
+        // 3. update scores (local vars)
+        updateScores(winner);
+        // 4. update Visual VS area with symbols
+        updateBattleUI(userMove, computerMove, winner);
+        // 5. set dramatic message
+        setResultMessage(winner, userMove, computerMove);
+        // 6. add to history and increment total rounds
+        totalRounds++;
+        addHistoryEntry(winner, userMove, computerMove);
+        
+        // also display a floating effect on scorecards (bonus)
+        if (winner === 'user') {
+            const userCard = document.querySelector('.score-card:first-child');
+            userCard.style.transform = 'scale(1.02)';
+            setTimeout(() => { if(userCard) userCard.style.transform = ''; }, 200);
+        } else if (winner === 'computer') {
+            const compCard = document.querySelector('.score-card:last-child');
+            compCard.style.transform = 'scale(1.02)';
+            setTimeout(() => { if(compCard) compCard.style.transform = ''; }, 200);
+        }
+
+        // extra symbol rain effect for win (interactive)
+        if (winner === 'user') {
+            createSparkleEffect('👑');
+        } else if (winner === 'computer') {
+            createSparkleEffect('🤖');
+        }
+    }
+
+    // tiny confetti-like sparkle symbols for fun
+    function createSparkleEffect(emoji) {
+        const gameContainer = document.querySelector('.game-arena');
+        for (let i = 0; i < 12; i++) {
+            const span = document.createElement('div');
+            span.innerText = emoji;
+            span.style.position = 'absolute';
+            span.style.fontSize = '1.6rem';
+            span.style.pointerEvents = 'none';
+            span.style.zIndex = '999';
+            span.style.left = Math.random() * 80 + 10 + '%';
+            span.style.top = '40%';
+            span.style.opacity = '1';
+            span.style.transition = 'all 1s ease-out';
+            gameContainer.style.position = 'relative';
+            gameContainer.appendChild(span);
+            const fallX = (Math.random() - 0.5) * 80;
+            setTimeout(() => {
+                span.style.transform = `translate(${fallX}px, 120px) rotate(360deg)`;
+                span.style.opacity = '0';
+            }, 10);
+            setTimeout(() => { if(span.parentNode) span.remove(); }, 1000);
+        }
+    }
+
+    // reset/quitting the session: quit -> end game message, disable further moves? We'll show thanks and disable moves but allow reset? but user can refresh. we implement quit with disabling moves and show final message.
+    let gameActive = true;
+    function quitGame() {
+        if (!gameActive) return;
+        gameActive = false;
+        resultMessageDiv.innerHTML = "👋 THANKS FOR PLAYING! 👋";
+        subMessageSpan.innerHTML = "You quit the game. Refresh the page to start a new epic showdown!";
+        // disable all move buttons
+        const moveBtns = document.querySelectorAll('.rps-btn[data-move]');
+        moveBtns.forEach(btn => {
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.style.cursor = 'default';
+        });
+        // also disable quit button itself? make it not do anything again
+        const quitBtnElement = document.getElementById('quitGameBtn');
+        quitBtnElement.disabled = true;
+        quitBtnElement.style.opacity = '0.6';
+        // add final entry to history if needed? optional message
+        historyEntries.unshift({ text: "🏁 GAME ENDED • THANKS FOR PLAYING 🏁", type: 'tie' });
+        renderHistory();
+        // show goodbye symbols
+        userSymbolDiv.innerHTML = '👋';
+        computerSymbolDiv.innerHTML = '💙';
+        userChoiceNameSpan.innerHTML = 'GAME';
+        computerChoiceNameSpan.innerHTML = 'OVER';
+    }
+
+    // event binding for move buttons
+    function bindEvents() {
+        const rockBtn = document.querySelector('[data-move="rock"]');
+        const paperBtn = document.querySelector('[data-move="paper"]');
+        const scissorsBtn = document.querySelector('[data-move="scissors"]');
+        const quitBtn = document.getElementById('quitGameBtn');
+
+        function makeMove(move) {
+            if (!gameActive) {
+                resultMessageDiv.innerHTML = "⛔ GAME ALREADY FINISHED. REFRESH PAGE ⛔";
+                return;
+            }
+            playRound(move);
+        }
+
+        rockBtn.addEventListener('click', () => makeMove('rock'));
+        paperBtn.addEventListener('click', () => makeMove('paper'));
+        scissorsBtn.addEventListener('click', () => makeMove('scissors'));
+        quitBtn.addEventListener('click', () => {
+            if (gameActive) quitGame();
+        });
+    }
+
+    // optionally: reset everything by refresh? but we also provide initial state.
+    function initGame() {
+        userWins = 0;
+        computerWins = 0;
+        totalRounds = 0;
+        historyEntries = [];
+        gameActive = true;
+        userScoreSpan.innerText = "0";
+        computerScoreSpan.innerText = "0";
+        userSymbolDiv.innerHTML = "❓";
+        userChoiceNameSpan.innerHTML = "—";
+        computerSymbolDiv.innerHTML = "💻";
+        computerChoiceNameSpan.innerHTML = "—";
+        resultMessageDiv.innerHTML = "🎲  PICK YOUR WEAPON  🎲";
+        subMessageSpan.innerHTML = "click rock, paper or scissors to start the duel";
+        renderHistory();
+        // enable buttons if any disabled
+        const moveBtns = document.querySelectorAll('.rps-btn[data-move]');
+        moveBtns.forEach(btn => {
+            btn.disabled = false;
+            btn.style.opacity = '1';
+        });
+        const quitBtnElem = document.getElementById('quitGameBtn');
+        if(quitBtnElem) {
+            quitBtnElem.disabled = false;
+            quitBtnElem.style.opacity = '1';
+        }
+    }
+
+    bindEvents();
+    initGame();
+    // extra style for consistent blue/black/white buttons
+</script>
+</body>
+</html>
